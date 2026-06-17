@@ -13,7 +13,12 @@ export function apiBaseUrl(): string {
     return "http://localhost:8000"
   }
 
-  // Vite-Base hinter dem Proxy, z. B. "/t/<token>/s/<session>/proxy/5173/"
+  // GitHub Codespaces: <name>-5173.app.github.dev -> <name>-8000.app.github.dev
+  if (hostname.includes("-5173.") && hostname.endsWith(".app.github.dev")) {
+    return `https://${hostname.replace("-5173.", "-8000.")}`
+  }
+
+  // Crucible-/VS-Code-Proxy: Base z. B. "/t/<token>/s/<session>/proxy/5173/"
   const base = import.meta.env.BASE_URL
   if (base.includes("/proxy/5173/")) {
     return origin + base.replace("/proxy/5173/", "/proxy/8000/").replace(/\/$/, "")

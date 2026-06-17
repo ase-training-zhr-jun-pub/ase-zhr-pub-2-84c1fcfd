@@ -127,4 +127,60 @@ Da Front- und Backend innerhalb des Codespaces laufen, können wir nicht über `
 Nötiges Setup:
 Im Frontend-Code die Codespace-URL zum Zugriff auf die Backend-API verwenden
 Den Backend-Port auf öffentlich gestellt werden. Sonst kann das Frontend ohne entsprechende GitHub-Credentials in den Request-Headern nicht auf das Backend zugreifen. Siehe Screenshot
-Im Backend CORS für die Frontend-Codespace-URL erlauben
+Im Backend CORS für die Frontend-Codespace-URL erlauben.
+
+Übung 3: Agent Setup
+
+Um dem Agenten mit dem Kontext zu helfen und zusätzliche Tools zur Verfügung zu stellen, müssen wir in richtig aufsetzen.
+
+1. Aufgabe:
+
+ Context-File
+Erstelle eine `CLAUDE.md` Datei im `/backend` Verzeichnis. Diese wird dann nur in den Kontext geladen, wenn der Agent im Backend-Ordner arbeiten möchte. Die Datei sollte Informationen über Folgendes enthalten:
+Link zur Domänen- und Architekturdokumentation
+Backend-Technologie
+Allgemeine Ordner-Struktur
+Allgemeine Backend-Architektur (Layered, Hexagonal, ...)
+Wichtige Dateien
+Wichtige Bash-Commands
+Code Smells
+Run Configurations
+Andere Informationen, die wichtig für Claude Code sind
+
+2. Aufgabe:
+
+ Hooks Erstelle eine Settings-Datei  `/.claude/settings.json`Füge eine Hook hinzu, die bei Writes und Edits den Formatter eurer Backend-Sprache ausführt.
+
+Teste anschließend, ob die Hook funktioniert.
+
+Doku:
+https://docs.anthropic.com/en/docs/claude-code/hooks#project-specific-hook-scripts
+https://docs.anthropic.com/en/docs/claude-code/hooks-guide#code-formatting-hook
+
+3. Aufgabe: MCPs
+Füge Context7 und Playwright als MCP-Server im Project Scope hinzu. Die MCP-Server sollten dann in der `.mcp.json` konfiguriert sein.
+
+Teste anschließend beide MCP-Server.
+
+Suche anschließend nach weiteren spannenden MCP-Servern für deine Technologie. Eine Sammlung findest du unter anderem unter:
+https://github.com/punkpeye/awesome-mcp-servers
+Hinweis:
+Du benötigst keinen API-Key für Context7. Nur wenn die Rate Limits nicht mehr reichen.
+
+Für Playwright musst du in den Codespaces die `--no-sandbox` und `--isolated` Flags setzen.
+
+Docs:
+https://github.com/upstash/context7
+https://github.com/microsoft/playwright-mcp
+https://docs.anthropic.com/en/docs/claude-code/mcp#project-scope
+
+
+4. Aufgabe: LSP
+
+Suche nach bestimmten Funktionen oder Methoden im Frontend und/oder Backend. Claude wird wahrscheinlich eine Volltextsuche machen. Das geht auch besser!
+
+Installiere Plugins für LSP-Unterstützung - Typescript fürs Frontend und das passende LSP-Plugin fürs Backend. Plugins lassen sich in Claude übers Command /plugin installieren. Dann im Suchfeld die gewünschte Programmiersprache eingeben und eine LSP-Option auswählen. Das Plugin sollte automatisch auch einen LSP-Server installieren, sodass man nichts mehr machen muss.
+
+Eine Liste mit den Sprachen, die Anthropic anbietet, findet man hier: https://code.claude.com/docs/en/discover-plugins#code-intelligence
+
+Nachdem das Plugin installiert ist, wiederhole die Suche vom Anfang der Aufgabe. Jetzt sollte Claude keine Volltextsuche mehr machen, sondern über das LSP-Plugin die Funktionen/Methoden finden und in den Treffern die Source-Dateien mit den passenden Codezeilen anzeigen.
