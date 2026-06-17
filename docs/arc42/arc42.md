@@ -89,8 +89,10 @@ spa --> booking : REST API\n(JSON)
 
 | Baustein | Verantwortlichkeit | Quellcode |
 |----------|-------------------|-----------|
-| **SPA** | Benutzeroberfläche für Buchungen, Kalenderansichten und Reports | `frontend/` |
-| **Booking Service** | Buchungslogik, Validierung, Konfliktprüfung, Auswertungsdaten | `backend/` |
+| **SPA** | Benutzeroberfläche für Buchungen sowie **Ressourcen-Stammdaten** (Standorte, Räume, Ausstattung) als Mock-Daten | `frontend/` |
+| **Booking Service** | Buchungslogik, Validierung, Konfliktprüfung; arbeitet **nur mit IDs** der Ressourcen (hält selbst keine Ressourcen-Stammdaten) | `backend/` |
+
+> **Hinweis:** Es gibt **keinen eigenen Ressource-Service** – die Ressourcen-Stammdaten liegen bewusst in der SPA (siehe [ADR-002](../architektur/adrs/ADR-002-ressourcen-daten-in-der-spa.md)). Die Authentifizierung erfolgt im Prototyp über **Basic-Auth ohne Passwörter** (siehe [ADR-003](../architektur/adrs/ADR-003-basic-auth-statt-okta-im-prototyp.md)); eine Okta-Integration wird vor Produktion nachgeliefert.
 
 ### Schnittstelle: SPA → Booking Service
 
@@ -100,7 +102,14 @@ Die SPA kommuniziert mit dem Booking Service über eine REST API (JSON über HTT
 
 ## Architekturentscheidungen
 
-Architekturentscheidungen sind als Architecture Decision Records (ADR) dokumentiert. Die ADRs findest du unter `docs/arc42/adrs/`.
+Architekturentscheidungen sind als Architecture Decision Records (ADR) dokumentiert:
+
+- [ADR-001: Frontend-Prototyp mit separatem Booking Service](adrs/ADR-001-frontend-prototyp-und-booking-service.md)
+- [ADR-001: Technologie-Stack für den Booking Service](../architektur/adrs/ADR-001-technologie-stack-fuer-booking-service.md)
+- [ADR-002: Ressourcen-Daten in der SPA (kein Ressource-Service)](../architektur/adrs/ADR-002-ressourcen-daten-in-der-spa.md)
+- [ADR-003: Basic-Auth ohne Passwörter im Prototyp (Okta später)](../architektur/adrs/ADR-003-basic-auth-statt-okta-im-prototyp.md)
+
+Bewusst eingegangene Vereinfachungen sind unter [technische Schulden](../architektur/technische-schulden.md) dokumentiert.
 
 ---
 

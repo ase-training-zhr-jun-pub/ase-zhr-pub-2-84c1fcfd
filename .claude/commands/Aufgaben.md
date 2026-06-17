@@ -83,3 +83,48 @@ REST-API
 Kompatibilität mit dateibasierter Datenbank z.B. SQLite, H2, ...
 Perspektivisch muss eine Okta-Integration möglich sein
 Schnelle Entwicklung möglich
+
+Übung 3: 
+Dokumentation
+
+Das Team hat weitere Entscheidungen getroffen und diese als ADRs dokumentiert.
+Der Ressource-Service wird in die SPA integriert. Die Standorte, Räume und Ausstattungen werden als Mock-Daten in der SPA hinterlegt. Der Booking-Service arbeitet nur mit den IDs aus den Mock-Daten.
+Wir verzichten auf eine Okta-Integration für den Prototypen. Diese liefern wir nach, wenn das System in Produktion geht. Wir setzen stattdessen auf Basic-Auth ohne Passwörter, damit wir schnell mit verschiedenen Nutzern testen können und gleichzeitig keine Abhängigkeiten zu Drittsystemen haben.
+
+Startpunkt: `uebung-2-3`
+
+Aufgabe:
+Passe die bisherige Dokumentation an die neuen Entscheidungen aus den ADRs an. Erweitere die Architekturdokumentation außerdem um `docs/architektur/technische-schulden.md` für technische Schulden.
+
+´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´
+Übung 1: SDK Setup
+
+In der letzten Übung habt ihr euch für eine Technologie für euer Backend entschieden. Damit ihr mit dieser Technologie auch entwickeln könnt, müssen in eurem Codespace die nötigen SDKs und VS‑Code‑Extensions installiert werden. 
+Aufgabe:
+Erstellt mithilfe von Claude Code ein Bash-Skript, das die nötigen SDKs für eure Backend-Technologie installiert und legt es im Repository unter `/scripts/install-sdk.sh` ab. Führt es nun aus und installiert das SDK.
+
+Öffnet außerdem den Extensions-Tab und installiert die für eure Technologie notwendigen Extensions. Welche die notwendigen Extensions sind, könnt ihr bei Claude Code erfragen. Fügt die neu installierten Extensions zusätzlich der `devcontainer.json` hinzu. Siehe Bild.
+
+
+Hinweis:
+Nach einem Neustart des Codespaces müsst ihr das Skript zum Installieren des SDKs neu ausführen. Um das zu automatisieren, könnt ihr auch in der `devcontainer.json` das Skript automatisch mit als `onCreateCommand` ausführen. Dependencies könnt ihr dann automatisiert im `postCreateCommand` installieren lassen
+
+Übung 2: Backend aufsetzen
+
+Damit wir in den folgenden Übungen mit der "richtigen" Implementierung starten können, müssen wir unser Backend erst richtig aufsetzen.
+
+Aufgabe:
+Erzeuge eine lauffähige Backend-Anwendung in eurer gewählten Technologie.
+Nutze einen Initializer. Z. B. Spring Initializr / `rails new`/ `npx create-next-app` / etc.
+Das Backed muss unter `/backend` liegen.
+Erzeuge einen Endpunkt unter `/api/hello`, der `Hello World!` antwortet
+Installiere die Dependencies des Frontends über `npm ci` und starte es über `npm run dev`
+Verbinde das Frontend mit dem Backend und frage den `/api/hello`-Endpunkt an und gebe das Ergebnis aus, um eine laufende Verbindung zwischen Front- und Backend zu testen.
+
+Hinweis für Codespaces im Web:
+Da Front- und Backend innerhalb des Codespaces laufen, können wir nicht über `localhost` zugreifen. GitHub macht aber ein automatisches Port-Forwarding und bietet den Port unter `https://CODESPACENAME-PORT.app.github.dev` an. Unser Frontend (SPA) kann über diese URL auf die Backend-API zugreifen.
+
+Nötiges Setup:
+Im Frontend-Code die Codespace-URL zum Zugriff auf die Backend-API verwenden
+Den Backend-Port auf öffentlich gestellt werden. Sonst kann das Frontend ohne entsprechende GitHub-Credentials in den Request-Headern nicht auf das Backend zugreifen. Siehe Screenshot
+Im Backend CORS für die Frontend-Codespace-URL erlauben

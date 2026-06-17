@@ -4,6 +4,7 @@ import { AKTUELLER_NUTZER } from "@/lib/mock-data"
 import { useBooking } from "@/lib/booking-store"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { BackendStatus } from "@/components/backend-status"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -60,6 +61,7 @@ export function AppShell() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
+            <BackendStatus />
             <Button
               variant="ghost"
               size="icon"

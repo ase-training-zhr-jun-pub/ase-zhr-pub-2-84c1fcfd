@@ -107,7 +107,7 @@ Jedes Szenario ist nach dem üblichen Schema beschrieben: **Quelle → Auslöser
 ## Erweiterung: Szenarien aus dem Interview
 
 > **Interview-Kontext:** Die folgenden Szenarien (QS-06 bis QS-08) basieren auf einem Stakeholder-Interview mit den folgenden Festlegungen:
-> - **Integration/Authentifizierung:** Anmeldung über INNOQ **SSO (Entra ID/OAuth)**; **kein** Kalender-Sync.
+> - **Integration/Authentifizierung:** Zielbild ist **SSO (Okta)**; **kein** Kalender-Sync. Im Prototyp via **Basic-Auth ohne Passwörter** umgesetzt (siehe [ADR-003](adrs/ADR-003-basic-auth-statt-okta-im-prototyp.md)).
 > - **Sichtbarkeit:** **Volle Transparenz** – alle INNOQ-Mitarbeiter sehen die Buchungen eines Standorts.
 > - **Betriebslast:** bis zu **~50 gleichzeitige Nutzer**.
 > - **Reaktivität:** Eine bestätigte Buchung ist **≤ 5 s** in der Übersicht sichtbar.
@@ -121,18 +121,20 @@ Die Szenarien folgen dem Template **‹Environment› ‹Source› ‹Event› �
 
 **Qualitätsmerkmal:** Sicherheit / Zugriffsschutz
 
-*Im Normalbetrieb meldet sich eine Person über INNOQ-SSO (Entra ID) an Calvin an. Nur Personen mit gültiger INNOQ-Identität erhalten Zugriff auf Suche und Buchung; alle anderen werden abgewiesen – bei gültigem Login in ≤ 2 s (p95).*
+*Im Normalbetrieb meldet sich eine Person über INNOQ-SSO (Okta) an Calvin an. Nur Personen mit gültiger INNOQ-Identität erhalten Zugriff auf Suche und Buchung; alle anderen werden abgewiesen – bei gültigem Login in ≤ 2 s (p95).*
 
 | Template | Beschreibung |
 |----------|--------------|
 | **Environment (Umgebung)** | Normalbetrieb, Anmeldeseite von Calvin |
 | **Source (Quelle)** | Eine Person (INNOQ-Mitarbeiter oder Externer) |
-| **Event (Auslöser)** | Anmeldung an Calvin über INNOQ-SSO (Entra ID/OAuth) |
+| **Event (Auslöser)** | Anmeldung an Calvin über INNOQ-SSO (Okta/OIDC) |
 | **Artifact (Artefakt)** | Authentifizierung & Autorisierung (SSO-Integration) |
 | **Response (Reaktion)** | Gültige INNOQ-Identität erhält Zugriff; ohne gültige Identität erfolgt eine Abweisung ohne Zugriff auf Buchungsdaten |
 | **Measure (Messgröße)** | 100 % der Buchungen stammen von authentifizierten INNOQ-Mitarbeitern; erfolgreicher SSO-Login ≤ 2 s (p95) |
 
 **Motivation:** Calvin ist ein internes System; nur INNOQ-Mitarbeiter dürfen buchen und Buchungen einsehen. SSO vermeidet zusätzliche Passwörter und stützt sich auf die bestehende INNOQ-Identität.
+
+> **Status (Prototyp):** Dieses Szenario ist im Prototyp **noch nicht erfüllt**. Statt Okta wird **Basic-Auth ohne Passwörter** genutzt (siehe [ADR-003](adrs/ADR-003-basic-auth-statt-okta-im-prototyp.md)); die Okta-Integration wird vor Produktion nachgeliefert. Erfasst als technische Schuld [TS-03](technische-schulden.md).
 
 ---
 
