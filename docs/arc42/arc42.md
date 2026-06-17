@@ -108,6 +108,8 @@ Architekturentscheidungen sind als Architecture Decision Records (ADR) dokumenti
 
 Diese Qualitätsszenarien definieren die wesentlichen Qualitätsmerkmale des Calvin-Systems.
 
+> 📄 Die **ausführlichen Qualitätsszenarien** (inkl. der aus dem Stakeholder-Interview abgeleiteten Szenarien QS-06–QS-08 im Template *Environment/Source/Event/Artifact/Response/Measure*) sind in [docs/architektur/qualitätsanforderungen.md](../architektur/qualitätsanforderungen.md) dokumentiert.
+
 ### Qualitätsbaum
 
 1. **QS-2 (Doppelbuchungen)** - Kritisch, Kernfeature

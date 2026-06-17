@@ -1,0 +1,85 @@
+Übung 1 (DEMO): Glossar
+Der Startpunkt für unser System, das wir in diesem Training zusammen entwickeln, ist die Produktvision. In der Produktvision kommen viele Begriffe aus unserer Ubiquitous Language vor. Damit alle Begrifflichkeiten für den KI-Agenten klar definiert sind und der Agent sich an die Ubiquitous Language hält, definieren wir ein Glossar.
+Startpunkt: `uebung-1-1`
+Aufgabe:
+Unter `docs/product/product-vision.md` findest du die Produktvision. Erstelle aus der Produktvision ein Glossar und lege es unter `docs/product/glossary.md` ab.
+
+Übung 2: Proto Persona
+Im Repository haben wir schon ein Glossar vorbereitet.
+Startpunkt: `uebung-1-2`
+Aufgabe
+Lasse den KI-Agenten eine Proto-Persona für den INNOQ-Mitarbeiter auf Basis der Dokumente im Docs-Verzeichnis erstellen. Die Persona soll unter `docs/product/personas/innoq-mitarbeiter.md` abgelegt werden.
+
+Übung 4: User Story
+Nachdem wir jetzt unser erstes Epic in unserem Backlog haben, wollen wir auch unsere User Stories zum Backlog hinzufügen
+Startpunkt: `uebung-1-4`
+
+Übung 3: Epic
+In dem User-Story-Map-Workshop haben wir entdeckt, was passieren muss, um die User-Journey umzusetzen. Eine Markdown-Repräsentation existiert jetzt im Repository unter `docs/product/user-story-maps/raumbuchung.md`.
+Die Backbone-Items aus der User-Story-Map lassen sich zu Epics mappen. Die Post-its unter den Backbone-Items lassen sich zu User-Stories übertragen.
+Startpunkt: `uebung-1-3`
+Aufgabe:
+Erstelle einen Skill, der aus einem Backbone-Item der User-Story-Map einheitliche Epics erstellt.
+Anforderungen:
+•	Das Backbone Item und die User-Story-Map muss über die `$ARGUMENTS` übergeben werden
+•	Das Epic entspricht dem Backbone-Item.
+•	Epics werden unter `docs/product/backlog` abgelegt.
+•	Im Epic gibt es eine Liste an zugehörigen User-Stories. Wichtig: Die User-Story-Tickets werden noch nicht erstellt. Es werden nur die User-Story-Sätze im Epic aufgelistet.
+•	Alle Epics sind einheitlich fortlaufend benannt als: `CLVN-<NUMBER>-EPIC-<NAME>` ohne doppelte Ticketnummern
+Commands werden unter `.claude/commands` abgelegt. Erstelle also eine Markdown-Datei `.claude/skills/epic/SKILL.md`, in der der Prompt zum Erstellen des Epics liegt. Mit `/epic` kannst du den Skill dann ausführen. Sollte `/epic` nicht gefunden werden, oder die Änderungen aus dem Prompt nicht berücksichtigt werden, musst du Claude Code neu starten.
+Docs:
+https://code.claude.com/docs/en/skills
+
+Aufgabe:
+Erstelle einen Skill, der aus der Liste an User-Stories im Epic einheitliche User-Story-Tickets im Backlog erstellt.
+Anforderungen:
+•	Das Epic muss über die `$ARGUMENTS` übergeben werden
+•	Der Agent findet eigenständig heraus, für welche User-Story im Epic ein Ticket erstellt werden soll
+•	Im Ticket gibt es eine Beschreibung der User Story, Akzeptanzkriterien und ein DoD (Definition of Done).
+•	Das zugehörige Epic wird verlinkt
+•	Alle Stories sind einheitlich fortlaufend benannt als: `CLVN-<NUMBER>-STORY-<NAME>` ohne doppelte Ticketnummern
+
+•	Übung 5: 
+Frontend-Prototyp bauen
+•	Wir haben inzwischen einen kompletten Backlog vorbereitet. Bevor wir weiter an einzelnen Stories feilen, wollen wir die wichtigsten Abläufe greifbar machen und mithilfe unseres KI-Agenten einen Frontend-Prototyp der Buchungs-Anwendung bauen.
+•	Bei dieser Übung darfst du bewusst kreativ sein: Der Agent darf gerne neue Funktionalität ergänzen, die im Backlog noch gar nicht spezifiziert ist. Es geht nicht um Vollständigkeit oder strikte Konformität zur Spezifikation, sondern darum, schnell etwas Anfassbares zu erzeugen und zu beobachten, wie eigenständig der Agent sinnvolle Produkt- und UI-Entscheidungen trifft.
+•	Startpunkt: main
+•	Aufgabe:
+•	Nutze den Skill frontend-prototype, um mit dem KI-Agenten einen lauffähigen Frontend-Prototyp zu bauen. Gib dem Agenten dabei Raum, eigene Ideen einzubringen und das UI über den bestehenden Backlog hinaus zu erweitern
+bung 1: Qualitätsanforderungen
+
+Unter `docs/architektur` bauen wir jetzt unsere Architekturdokumentation auf. Damit die technischen Anforderungen klarer werden, wollen wir Qualitätsanforderungen in Form von Qualitätsszenarien definieren.
+
+: `uebung-2-1`
+
+Aufgabe:
+Erstelle fünf Qualitätsszenarien für das System und lege sie unter `docs/architektur/qualitätsanforderungen.md` ab. Verlinke außerdem die Datei in der Readme der Architekturdokumentation.
+
+Nutze dafür einen Interview-Prompt. Das bedeutet, die KI interviewt dich zuerst und benutzt das Interview als Kontext für die Qualitätsszenarien.
+
+Template:
+<Environment> <Source> <Event> <Artifact> <Response> <Measure>
+
+Beispiel:
+In normal use, a consultant views the bookings of an office on the Calvin Website. The bookings are visible and interactive (first contentful paint) in 300ms for 95% of the requests.
+
+Docs:
+https://docs.arc42.org/section-10/
+
+Übung 2: Entscheidungen treffen
+
+Die Architekturdokumentation ist weiter gewachsen.
+
+Es gab außerdem die Entscheidung, dass das Buchen der Räume in einen einzelnen Service ausgelagert werden soll. Jetzt ist offen, welche Technologie für den Booking-Service gewählt werden soll.
+
+Startpunkt: `uebung-2-2`
+
+Aufgabe:
+Entscheide zusammen mit dem Agenten welche Technologie der Service nutzen soll. Wäge dazu die Vor- und Nachteile von drei Technologien ab. Dokumentiere deine Entscheidung anschließend in einem ADR unter `docs/architektur/adrs/ADR-001-technologie-stack-fuer-booking-service.md`.
+
+Anforderungen:
+Du wirst in einer späteren Aufgabe diesen Service implementieren. Nutze also eine Technologie in der du dich auskennst.
+REST-API
+Kompatibilität mit dateibasierter Datenbank z.B. SQLite, H2, ...
+Perspektivisch muss eine Okta-Integration möglich sein
+Schnelle Entwicklung möglich
