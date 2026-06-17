@@ -184,3 +184,26 @@ Installiere Plugins für LSP-Unterstützung - Typescript fürs Frontend und das 
 Eine Liste mit den Sprachen, die Anthropic anbietet, findet man hier: https://code.claude.com/docs/en/discover-plugins#code-intelligence
 
 Nachdem das Plugin installiert ist, wiederhole die Suche vom Anfang der Aufgabe. Jetzt sollte Claude keine Volltextsuche mehr machen, sondern über das LSP-Plugin die Funktionen/Methoden finden und in den Treffern die Source-Dateien mit den passenden Codezeilen anzeigen.
+
+
+
+Übung 5: Planning & Task Breakdown
+
+Nachdem wir gesehen haben, dass Vibe-Coding auf diese Art und Weise Glücksspiel ist und das Ergebnis alleine durch die Menge an Code kaum reviewbar scheint, kommen wir zum Schluss, dass Anforderungen alleine mit Agenten nicht ausreichen. Wir müssen weiterhin richtiges Software-Engineering betreiben, um zuverlässig zu guten Ergebnissen zu kommen.
+
+Wir schmeißen also die Ergebnisse des Vibe-Codings weg und fangen noch einmal neu an.
+
+Im richtigen Software-Engineering würden wir uns erst einmal überlegen, wie wir etwas umsetzen wollen und was dafür sinnvolle Aufgabenpakete sind. Das machen wir jetzt auch.
+
+Wir möchten Story 016 Sprints umsetzen und fangen mit einem Planning & Task Breakdown an. Unterstützend dafür gibt es einen Command `/plan`
+
+Aufgabe:
+Wechsle zurück auf main
+Starte Claude Code neu, ohne das `--dangerously-skip-permissions`-Flag
+Sieh dir Story 016 an und plane mit dem Agenten zusammen, wie die Story umgesetzt werden soll. Breche die Story dann in sinnvolle Subtasks herunter, die wieder als Tickets in den Backlog gelegt werden. Jeder Subtask soll eine reviewbare Einheit an Code werden.Nutze dafür den `/plan` Command.
+Committe die neuen Tickets
+
+
+Nutzung des Plan Commands:
+
+Nutze den Command so: `/plan @userstory`. Der Command plant dann mit dir zusammen die Story und erstellt automatisch am Ende die Subtasks an der richtigen Stelle.

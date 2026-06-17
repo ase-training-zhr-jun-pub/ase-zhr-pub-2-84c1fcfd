@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git mv *)",
+      "Bash(npm --version)",
+      "Bash(npx shadcn@latest add switch --overwrite)",
+      "Bash(npx tsc *)",
+      "Bash(echo \"=== EXIT: $? ===\")",
+      "Bash(node -e \"console.log\\(require\\('react-day-picker/package.json'\\).version\\)\")",
+      "Bash(sed -n '70,110p' src/components/ui/calendar.tsx)",
+      "Bash(npm run *)",
+      "Bash(echo \"dev gestartet, PID $!\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:5173/)",
+      "Bash(curl -s http://localhost:5173/src/main.tsx)"
+    ]
+  }
+}
