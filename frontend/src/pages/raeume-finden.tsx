@@ -1,5 +1,5 @@
-import { useMemo } from "react"
-import { useSearchParams } from "react-router-dom"
+import { useMemo, useState } from "react"
+import { useSearchParams, useNavigate } from "react-router-dom"
 import { SlidersHorizontal, Star, SearchX } from "lucide-react"
 import {
   raeumeFuerStandort,
@@ -8,11 +8,13 @@ import {
   formatDatumLang,
   ALLE_AUSSTATTUNGEN,
   type AusstattungKey,
+  type Konferenzraum,
 } from "@/lib/mock-data"
 import { useBooking } from "@/lib/booking-store"
-import { leseKriterien } from "@/lib/such-kriterien"
+import { leseKriterien, kriterienQuery } from "@/lib/such-kriterien"
 import { SuchLeiste } from "@/components/such-leiste"
 import { RaumKarte } from "@/components/raum-karte"
+import { RaumauswahlZusammenfassung } from "@/components/raumauswahl-zusammenfassung"
 import { AusstattungBadges } from "@/components/ausstattung-badges"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -21,8 +23,10 @@ import { Label } from "@/components/ui/label"
 
 export function RaeumeFindenPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const navigate = useNavigate()
   const k = leseKriterien(searchParams)
   const { buchungen, favoriten } = useBooking()
+  const [ausgewaehlterRaum, setAusgewaehlterRaum] = useState<Konferenzraum | null>(null)
 
   const nurVerfuegbar = searchParams.get("nurVerfuegbar") === "1"
   const aktiveAusstattung = (searchParams.get("ausstattung")?.split(",").filter(Boolean) ??
@@ -135,18 +139,30 @@ export function RaeumeFindenPage() {
           <p className="text-sm">Passe Standort, Zeitraum oder Ausstattungsfilter an.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {raeume.map((raum) => (
-            <RaumKarte
-              key={raum.id}
-              raum={raum}
-              datum={k.datum}
-              start={k.start}
-              ende={k.ende}
-              personen={k.personen}
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {raeume.map((raum) => (
+              <RaumKarte
+                key={raum.id}
+                raum={raum}
+                datum={k.datum}
+                start={k.start}
+                ende={k.ende}
+                personen={k.personen}
+                selected={ausgewaehlterRaum?.id === raum.id}
+                onSelect={() => setAusgewaehlterRaum(raum)}
+              />
+            ))}
+          </div>
+          {ausgewaehlterRaum && (
+            <RaumauswahlZusammenfassung
+              raum={ausgewaehlterRaum}
+              kriterien={k}
+              onBestaetigen={() => navigate(`/buchen/${ausgewaehlterRaum.id}?${kriterienQuery(k)}`)}
+              onAuswahlAendern={() => setAusgewaehlterRaum(null)}
             />
-          ))}
-        </div>
+          )}
+        </>
       )}
 
       {/* Hinweis bei gesetzten Ausstattungsfiltern */}
